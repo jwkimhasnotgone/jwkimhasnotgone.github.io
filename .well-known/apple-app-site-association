@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["52HFX3QWZP.com.namanni.app"],
+        "components": [
+          { "/": "/namanni-legal/app/join/*", "comment": "가구 공유 초대 링크(#토큰) — 앱이 있으면 앱에서 연다" }
+        ]
+      }
+    ]
+  }
+}

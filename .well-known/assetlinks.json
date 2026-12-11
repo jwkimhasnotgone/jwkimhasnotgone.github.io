@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.namanni.app",
+      "sha256_cert_fingerprints": [
+        "BF:EA:74:BB:EC:43:8C:96:9D:03:BE:EF:8D:9E:F6:96:B9:6E:72:C9:A9:59:EB:5F:BD:42:B2:34:3C:41:5D:D7"
+      ]
+    }
+  }
+]
