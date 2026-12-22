@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jwkimhasnotgone.github.io/namanni-legal/app/sitemap.xml
