@@ -4,8 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>남았니</title>
+<style>
+body{margin:0;background:#fff;color:#1D1D1F;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;line-height:1.6}
+main{max-width:20em;margin:0 auto;padding:48px 24px}
+h1{font-size:28px;margin:0 0 12px}
+a{display:block;padding:10px 0;color:inherit;font-size:17px}
+</style>
 </head>
 <body>
-<p><a href="/namanni-legal/app/">남았니</a></p>
+<main>
+<h1>남았니</h1>
+<a href="/namanni-legal/app/" lang="ko" hreflang="ko">한국어</a>
+<a href="/namanni-legal/app/en/" lang="en" hreflang="en">English</a>
+<a href="/namanni-legal/app/ja/" lang="ja" hreflang="ja">日本語</a>
+<a href="/namanni-legal/app/zh/" lang="zh" hreflang="zh">简体中文</a>
+<a href="/namanni-legal/app/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+<a href="/namanni-legal/app/es/" lang="es" hreflang="es">Español</a>
+<a href="/namanni-legal/app/fr/" lang="fr" hreflang="fr">Français</a>
+<a href="/namanni-legal/app/th/" lang="th" hreflang="th">ไทย</a>
+<a href="/namanni-legal/app/vi/" lang="vi" hreflang="vi">Tiếng Việt</a>
+<a href="/namanni-legal/app/ar/" lang="ar" hreflang="ar">العربية</a>
+<a href="/namanni-legal/app/id/" lang="id" hreflang="id">Bahasa Indonesia</a>
+<a href="/namanni-legal/app/ms/" lang="ms" hreflang="ms">Bahasa Melayu</a>
+</main>
+<script>
+// 브라우저 언어 순서대로 위 링크에서 찾아 그 언어 소개 페이지로 보낸다. 없으면 en(앱 locale_resolution.dart와 같다).
+// zh 판정은 web-landing/src/join.html과 같다: 스크립트 Hant, 또는 스크립트 없이 지역 TW·HK·MO면 번체. in은 인도네시아어 옛 코드.
+(function () {
+  var pages = {};
+  document.querySelectorAll('a[hreflang]').forEach(function (a) { pages[a.hreflang.toLowerCase()] = a.href; });
+  var langs = navigator.languages || [navigator.language || ''], to = pages.en;
+  for (var k = 0; k < langs.length; k++) {
+    var p = String(langs[k]).toLowerCase().split('-');
+    var key = p[0] === 'in' ? 'id' : p[0];
+    if (key === 'zh') {
+      var script = p[1] && p[1].length === 4 ? p[1] : '';
+      var region = (script ? p[2] : p[1]) || '';
+      if (script === 'hant' || (!script && /^(tw|hk|mo)$/.test(region))) key = 'zh-hant';
+    }
+    if (pages[key]) { to = pages[key]; break; }
+  }
+  location.replace(to);   // 뒤로 가기가 이 페이지에 걸려 다시 튕기지 않게
+})();
+</script>
 </body>
 </html>
